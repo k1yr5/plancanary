@@ -9,7 +9,7 @@ import sys
 from .core import CanaryError, parse_queries, rehearse
 
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_INPUT_BYTES = 8 * 1024 * 1024
 DEMO_SEED = """
 CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, total_cents INTEGER);

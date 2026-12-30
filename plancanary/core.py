@@ -97,6 +97,11 @@ def migration_authorizer(action, arg1, arg2, database, source):
     return sqlite3.SQLITE_OK
 
 
+def allow_statement(*_):
+    # Python 3.10 requires a callable when resetting the authorizer.
+    return sqlite3.SQLITE_OK
+
+
 def apply_migrations(db, migrations):
     db.execute("PRAGMA foreign_keys = ON")
     db.execute("PRAGMA trusted_schema = OFF")
@@ -111,7 +116,7 @@ def apply_migrations(db, migrations):
             except (sqlite3.Error, ValueError, CanaryError) as exc:
                 raise CanaryError(f"Migration {name!r}: {exc}") from exc
     finally:
-        db.set_authorizer(None)
+        db.set_authorizer(allow_statement)
 
 
 def read_authorizer(action, arg1, arg2, database, source):
@@ -167,7 +172,7 @@ def probe(db, query):
         view["error"] = str(exc) or type(exc).__name__
         return view, None
     finally:
-        db.set_authorizer(None)
+        db.set_authorizer(allow_statement)
 
 
 def warning_nodes(plan):

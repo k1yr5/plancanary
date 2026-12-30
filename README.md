@@ -4,7 +4,7 @@
 
 PlanCanary runs your SQLite migration on an in-memory copy and checks the queries your app depends on. It catches changed results *and* plan regressions that result-only tests miss.
 
-[**Open interactive demo**](https://k1yr5.github.io/plancanary/) · [Download v0.1.0](https://github.com/k1yr5/plancanary/releases/tag/v0.1.0) · [MIT license](LICENSE)
+[**Open interactive demo**](https://k1yr5.github.io/plancanary/) · [Download latest release](https://github.com/k1yr5/plancanary/releases/latest) · [MIT license](LICENSE)
 
 [![CI](https://github.com/k1yr5/plancanary/actions/workflows/ci.yml/badge.svg)](https://github.com/k1yr5/plancanary/actions/workflows/ci.yml)
 
