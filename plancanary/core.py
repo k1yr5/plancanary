@@ -168,7 +168,7 @@ def probe(db, query):
                 rows.append(tuple(map(typed, row)))
             view["rows"] = len(rows)
             return view, (columns, rows if query.order == "ordered" else Counter(rows))
-    except (sqlite3.Error, ValueError, OverflowError, CanaryError) as exc:
+    except (sqlite3.Error, sqlite3.Warning, ValueError, OverflowError, CanaryError) as exc:
         view["error"] = str(exc) or type(exc).__name__
         return view, None
     finally:
